@@ -1,19 +1,25 @@
 import React from 'react';
- 
-// we need usestate for react to remember user input
+import { FaSearch } from "react-icons/fa";
+
 
 const SearchBar = ({city, setCity,handleSearch}) => {
-    
   return (
     <div className="search-bar">
       <input
       value={city}
       onChange={(e)=>setCity(e.target.value)} 
       type="text" 
-      placeholder="Enter city name..." />
+      placeholder="Search city ..." 
+      onChange={(e) => setCity(e.target.value)}
+      onKeyDown={(e) =>{
+        if(e.key === "Enter"){
+          handleSearch();
+        }
+      }}
+      />
       <button onClick={handleSearch}>
-        Search
-    </button>
+        <FaSearch/>
+      </button>
     </div>
   )   
 }
